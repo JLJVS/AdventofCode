@@ -1,51 +1,95 @@
-# ignore the data files as requested by advent of code
-/2015/data
-/2016/data
-/2017/data
-/2018/data
-/2019/data
-/2020/data
-/2021/data
-/2022/data
-/2023/data
-/2024/data
-/2025/data
+# ============================================================
+# Advent of Code: puzzle inputs
+# AoC asks that personal puzzle inputs are not shared.
+# Example inputs in <year>/test/ are kept on purpose.
+# ============================================================
+# any "data" folder, in every year (2015..2026 and later)
+data/
+# input files wherever they end up
 day*.txt
+input*.txt
+*input.txt
 
-# jupyter notebooks
-.ipynb_checkpoints
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+# leftovers from the VS Code "Code Runner" extension
+tempCodeRunnerFile.*
 
-# c++
-
+# ============================================================
+# C / C++
+# ============================================================
 # Prerequisites
 *.d
 
-# Compiled Object files
-*.slo
-*.lo
+# Object files
 *.o
 *.obj
+*.slo
+*.lo
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
 
-# Compiled Dynamic libraries
+# Libraries
 *.so
 *.dylib
 *.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
 *.a
 *.lib
+*.lai
+*.la
 
 # Executables
 *.exe
 *.out
 *.app
+
+# MSVC / Visual Studio intermediates
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.ipch
+*.tlog
+*.lastbuildstate
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Build folders (CMake, Make, clangd)
+build/
+bin/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+.cache/
+
+# Fortran module files (from the GitHub C++ template)
+*.mod
+*.smod
+
+# ============================================================
+# Rust
+# ============================================================
+target/
+**/*.rs.bk
+
+# ============================================================
+# OS / editor clutter
+# ============================================================
+Thumbs.db
+desktop.ini
+.DS_Store
