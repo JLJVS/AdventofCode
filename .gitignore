@@ -9,6 +9,8 @@ data/
 day*.txt
 input*.txt
 *input.txt
+# ...but always keep example inputs in any test/ folder (e.g. 2026/test/day01_test.txt)
+!**/test/**/*.txt
 
 # ============================================================
 # Python
