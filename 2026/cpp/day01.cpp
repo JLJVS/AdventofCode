@@ -12,6 +12,7 @@ namespace fs = std::filesystem;
 
 // Reads the input for day 1: one int per line.
 // Returns the ints in the order they appear in the file.
+<<<<<<< Updated upstream
 std::vector<int> read_input_day01(const fs::path& filepath){
     
     std::ifstream file(filepath);
@@ -49,6 +50,10 @@ std::vector<int> find_top_three_ids(const std::unordered_map<int, int>& id_count
     // TODO
 }
 
+=======
+std::vector<int> read_input_day01(const fs::path& filepath);
+
+>>>>>>> Stashed changes
 int main(int argc, char* argv[]) {
     
     // Create the filepaths
@@ -60,10 +65,13 @@ int main(int argc, char* argv[]) {
     for (const auto& num: nums){
         std::cout << num << '\n';
     }
+<<<<<<< Updated upstream
     std::unordered_map<int, int> id_counts = count_ids(nums);
     for (const auto& id: id_counts){
         std::cout << id << ", " << id_counts[id] <<  '\n';
     }
+=======
+>>>>>>> Stashed changes
 
     // TODO: read the input from argv[1] (and the test file from argv[2] if given)
 
