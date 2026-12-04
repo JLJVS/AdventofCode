@@ -73,6 +73,7 @@ def day02_part2(filepath : Path):
 
     # while we still have waypoints left we iterate
     while pattern:
+        
         # first remove all our current way points
         new_pattern = ""
         if current in pattern:
@@ -82,6 +83,7 @@ def day02_part2(filepath : Path):
                 else:
                     new_pattern += p
             pattern = new_pattern
+
         # determine the furthest waypoint and move there
         else:
             furthest = 0
@@ -90,9 +92,8 @@ def day02_part2(filepath : Path):
                 if distances[(current, p)] > furthest:
                     furthest = distances[(current, p)]
                     furthest_pos = p
-                
-                    
-
+                           
+            # remove 6 because we don't remove it from pattern at this point
             steps += furthest - 6
             current = furthest_pos
             
