@@ -13,6 +13,14 @@ testpath07 = here.parent / "test" / "day03_test07.txt"
 testpath08 = here.parent / "test" / "day03_test08.txt"
 testpath09 = here.parent / "test" / "day03_test09.txt"
 testpath10 = here.parent / "test" / "day03_test10.txt"
+testpath11 = here.parent / "test" / "day03_test11.txt"
+testpath12 = here.parent / "test" / "day03_test12.txt"
+testpath13 = here.parent / "test" / "day03_test13.txt"
+testpath14 = here.parent / "test" / "day03_test14.txt"
+testpath15 = here.parent / "test" / "day03_test15.txt"
+testpath16 = here.parent / "test" / "day03_test16.txt"
+testpath17 = here.parent / "test" / "day03_test17.txt"
+testpath18 = here.parent / "test" / "day03_test18.txt"
 
 def read_input_day03(filepath : Path):
     """
@@ -42,6 +50,36 @@ def count_squares(grid):
 
     return square_count
 
+def count_rotated_squares(grid):
+    """
+    
+    """
+    N = len(grid)
+    square_count = 0
+    
+    # we start with one top corner
+    for x_start, row in enumerate(grid):
+        for y_start, col in enumerate(row):
+            for side_length_1 in range(1, N):
+                for side_length_2 in range(1, N):
+                    corner_1 = (x_start, y_start)
+                    corner_2 = (x_start+side_length_1, y_start +side_length_2)
+                    corner_3 = (x_start - side_length_2, y_start + side_length_1)
+                    corner_4 = (x_start - side_length_2 + side_length_1, y_start + side_length_1 + side_length_2)
+                    # check if the new corners are not out of bound
+                    if (corner_2[0] >= N or corner_2[1] >= N or corner_3[0] >= N or corner_3[1] >= N or corner_4[0] >= N or corner_4[1] >= N):
+                        continue
+                    
+                    elif (corner_2[0] < 0 or corner_2[1] < 0 or corner_3[0] < 0 or corner_3[1] < 0 or corner_4[0] < 0 or corner_4[1] < 0):
+                        continue
+
+                    # check if all corners match
+                    elif (grid[corner_1[0]][corner_1[1]] == grid[corner_2[0]][corner_2[1]] == grid[corner_3[0]][corner_3[1]] == grid[corner_4[0]][corner_4[1]]== "#"):
+                        square_count += 1
+
+    return square_count
+
+
 def day03_part1(filepath : Path):
     '''
     
@@ -49,7 +87,18 @@ def day03_part1(filepath : Path):
 
     grid = read_input_day03(filepath)
     square_count = count_squares(grid)
-    print(square_count)
+    print(f"There are {square_count} squares in our grid.")
+    return square_count
+
+def day03_part2(filepath : Path):
+    '''
+    
+    '''
+
+    grid = read_input_day03(filepath)
+    square_count = count_squares(grid)
+    square_count += count_rotated_squares(grid)
+    print(f"There are {square_count} squares in our grid.")
     return square_count
 
 def day03_part1_test():
@@ -65,7 +114,26 @@ def day03_part1_test():
     for i in range(10):
         assert day03_part1(testpaths[i]) == expected_results[i]
         print(f"Succesfully passed test{i+1:02d}")
+    print("Passed all tests for Part 1\n")
+
+def day03_part2_test():
+    '''
+    
+    '''
+    
+    testpaths = [testpath11, testpath12, testpath13, testpath14,
+                 testpath15, testpath16, testpath17, testpath18]
+    expected_results = [1, 1, 1, 1, 6, 6, 5, 196]
+
+    print("Starting tests for day 03 part 2")
+    for i in range(8):
+        assert day03_part2(testpaths[i]) == expected_results[i]
+        print(f"Succesfully passed test{i+9:02d}")
+    print("Passed all tests for Part 2\n")
+    
 
     
 day03_part1_test()
 day03_part1(filepath)
+day03_part2_test()
+day03_part2(filepath)
